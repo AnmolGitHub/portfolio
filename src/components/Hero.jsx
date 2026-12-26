@@ -10,6 +10,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { personalInfo, resumeUrl } from '../data/portfolioData';
+import Greeting from './Greeting';
 
 const floatingBadges = [
   { label: 'Spring Boot', className: '-top-4 -right-3 border-cyan-500/40 text-cyan-300' },
@@ -63,12 +64,7 @@ export default function Hero() {
             {personalInfo.status}
           </div>
 
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Hi, I&apos;m{' '}
-            <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
-              {personalInfo.name}
-            </span>
-          </h1>
+          <Greeting name={personalInfo.name} />
 
           <p className="mt-3 text-lg font-medium text-slate-300 sm:text-xl">
             {personalInfo.headline}
@@ -137,7 +133,7 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="relative lg:col-span-5"
         >
-          <div className="relative rounded-2xl border border-slate-800 bg-[#0F172A]/90 p-5 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl">
+          <div className="tilt relative rounded-2xl border border-slate-800 bg-[#0F172A]/90 p-5 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl">
             {/* Terminal Window Header */}
             <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
@@ -182,7 +178,7 @@ export default function Hero() {
                 key={badge.label}
                 style={{ y: badgeY }}
                 whileHover={{ scale: 1.08 }}
-                className={`absolute rounded-full border bg-[#0B0F19]/90 px-3 py-1 font-mono text-xs font-medium shadow-lg backdrop-blur-md ${badge.className}`}
+                className={`depth absolute rounded-full border bg-[#0B0F19]/90 px-3 py-1 font-mono text-xs font-medium shadow-lg backdrop-blur-md ${badge.className}`}
               >
                 {badge.label}
               </motion.span>

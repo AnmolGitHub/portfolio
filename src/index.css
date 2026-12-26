@@ -41,3 +41,7 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
+
+/* Mouse parallax: --mx and --my are set by Backdrop.jsx */
+.tilt { transform: perspective(900px) rotateY(calc(var(--mx, 0) * 12deg)) rotateX(calc(var(--my, 0) * -12deg)); translate: calc(var(--mx, 0) * 22px) calc(var(--my, 0) * 22px); transition: transform .15s, translate .15s; }
+.depth { translate: calc(var(--mx, 0) * -34px) calc(var(--my, 0) * -34px); transition: translate .2s; }

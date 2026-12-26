@@ -1,3 +1,5 @@
+import Backdrop from './components/Backdrop';
+import Drift from './components/Drift';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -12,6 +14,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative isolate min-h-screen bg-[#0B0F19] text-slate-200">
+      <Backdrop />
         {/* Subtle global dot texture */}
         <div className="bg-tech-dots pointer-events-none fixed inset-0 -z-20 opacity-40" />
 
@@ -19,8 +22,11 @@ export default function App() {
 
         <main>
           <Hero />
+          <Drift word="REST APIs" />
           <Skills />
+          <Drift word="INTEGRATIONS" reverse />
           <Experience />
+          <Drift word="BACKEND" />
           <Projects />
           <Education />
         </main>

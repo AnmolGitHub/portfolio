@@ -54,7 +54,7 @@ export const skillCategories = [
   {
     title: 'Databases & Tools',
     icon: 'Database',
-    skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'Git', 'Postman', 'Newman', 'Maven', 'Jira', 'Linux'],
+    skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'Git', 'Postman', 'Newman', 'Maven', 'Jira', 'Linux', 'Pandas', 'Scikit-learn'],
   },
 ];
 
@@ -98,6 +98,8 @@ export const projectCategories = [
   'All',
   'Java / Full-Stack',
   'Integration & ERP',
+  'Python / ML',
+  'QA & Automation',
   'Research',
 ];
 
@@ -208,7 +210,10 @@ const allProjects = [
 const featured = [
   'ERP Integration & Exception Monitoring Dashboard',
   'User Management & Authentication System',
+  'ERP Procure-to-Pay (P2P) & Order-to-Cash (O2C) Simulator',
   'ERP Master Data Migration & Reconciliation Tool',
+  'Customer Churn Prediction API',
+  'API Test Automation Suite',
   'Organ Donation System using Blockchain',
 ];
 export const projects = featured.map((t) => allProjects.find((p) => p.title === t));
