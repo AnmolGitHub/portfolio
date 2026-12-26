@@ -1,10 +1,9 @@
 export const personalInfo = {
   name: 'Anmol Soni',
   monogram: '<Anmol />',
-  headline: 'Software Engineer | Java Backend, Full-Stack & Enterprise Integrations',
-  status: 'Available for Software Engineer roles',
-  pitch:
-    'Software Engineer with 4+ years of enterprise experience building backend logic, REST APIs, and ERP integrations. Focused on Java/Spring Boot, React, SQL, Python, and reliable system workflows.',
+  headline: 'Backend & Integration Engineer | Java, SQL, Boomi, QAD',
+  status: 'Backend and integration engineering',
+  pitch: 'Software engineer with 4+ years of enterprise experience building REST APIs, backend logic and ERP integrations with Java, SQL, Boomi and QAD.',
   location: 'Indore, MP, India (Open to Remote / Relocation)',
   email: 'anmolcodes@gmail.com',
   phone: '+91 735-468-8840',
@@ -23,33 +22,7 @@ export const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const resumes = [
-  {
-    title: 'Java / Full-Stack',
-    subtitle: 'Spring Boot, REST APIs, React, SQL',
-    file: '/resumes/Anmol_Soni_Java.pdf',
-  },
-  {
-    title: 'Integration Engineer',
-    subtitle: 'Boomi AtomSphere, QIP, APIs, Data Mapping',
-    file: '/resumes/Anmol_Soni_Integration.pdf',
-  },
-  {
-    title: 'QAD ERP',
-    subtitle: 'Progress 4GL, QAD Workflows, SQL, QIP',
-    file: '/resumes/Anmol_Soni_QAD.pdf',
-  },
-  {
-    title: 'Python / ML',
-    subtitle: 'FastAPI, Pandas, Scikit-learn, Data Pipelines',
-    file: '/resumes/Anmol_Soni_Python.pdf',
-  },
-  {
-    title: 'API & Backend QA',
-    subtitle: 'Postman, Newman, Appium (POM), Regression',
-    file: '/resumes/Anmol_Soni_QA.pdf',
-  },
-];
+export const resumeUrl = '/resumes/Anmol_Soni_Resume.pdf';
 
 export const skillCategories = [
   {
@@ -82,11 +55,6 @@ export const skillCategories = [
     title: 'Databases & Tools',
     icon: 'Database',
     skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'Git', 'Postman', 'Newman', 'Maven', 'Jira', 'Linux'],
-  },
-  {
-    title: 'Data / ML & QA',
-    icon: 'Cpu',
-    skills: ['Pandas', 'NumPy', 'Scikit-learn', 'Appium (POM)', 'Functional & Regression Testing'],
   },
 ];
 
@@ -130,19 +98,17 @@ export const projectCategories = [
   'All',
   'Java / Full-Stack',
   'Integration & ERP',
-  'Python / ML',
-  'QA & Automation',
   'Research',
 ];
 
-export const projects = [
+const allProjects = [
   {
     title: 'User Management & Authentication System',
     category: 'Java / Full-Stack',
     description:
       'Full-stack secure application with registration, login, role-based access control (RBAC), validation, and exception handling.',
     tech: ['Spring Boot', 'Spring Security', 'JWT', 'React', 'MySQL', 'JPA/Hibernate'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: null,
   },
@@ -152,7 +118,7 @@ export const projects = [
     description:
       'Project and task management platform featuring CRUD REST APIs, clean layered architecture, pagination, RBAC, and responsive UI.',
     tech: ['Spring Boot', 'MySQL', 'React', 'REST APIs'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: null,
   },
@@ -162,7 +128,7 @@ export const projects = [
     description:
       'Mock QIP/Boomi order-sync validation service simulating payload checks, logging functional rule failures (stock shortages, credit holds), and streamlining root-cause analysis.',
     tech: ['Python', 'FastAPI', 'SQL', 'XML/JSON'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: null,
   },
@@ -172,7 +138,7 @@ export const projects = [
     description:
       'Supply-chain workflow simulator modeling Purchase Requisitions, POs, GRN, 3-way invoice matching, Sales Orders, and inventory allocation.',
     tech: ['Python', 'MySQL'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: null,
   },
@@ -182,7 +148,7 @@ export const projects = [
     description:
       'Utility to audit Item, Vendor, and Customer master records, detect duplicate or invalid UoM/tax mappings, and generate discrepancy reports.',
     tech: ['Python', 'SQL'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: null,
   },
@@ -192,7 +158,7 @@ export const projects = [
     description:
       'End-to-end ML pipeline with feature engineering and class-imbalance handling (0.85 ROC-AUC) deployed as a REST inference API.',
     tech: ['Python', 'Pandas', 'Scikit-learn', 'FastAPI'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: null,
   },
@@ -202,7 +168,7 @@ export const projects = [
     description:
       'Collaborative-filtering recommendation engine using cosine similarity on user–item data, exposed via FastAPI endpoints.',
     tech: ['Python', 'Pandas', 'Scikit-learn', 'FastAPI'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: null,
   },
@@ -212,7 +178,7 @@ export const projects = [
     description:
       'Cross-platform Android automation framework using Page Object Model, reusable utilities, explicit waits, and execution reports.',
     tech: ['Appium', 'Java', 'POM'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: null,
   },
@@ -222,7 +188,7 @@ export const projects = [
     description:
       'Automated REST API test collections covering authentication, CRUD workflows, response validation, and negative test cases.',
     tech: ['Postman', 'Newman', 'REST APIs'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: null,
   },
@@ -232,11 +198,20 @@ export const projects = [
     description:
       'Secure donor–recipient matching system improving data integrity and traceability across hospitals. Published in EJMCM.',
     tech: ['Node.js', 'JavaScript', 'Hyperledger Fabric'],
-    github: 'https://github.com/AnmolGitHub',
+    github: null,
     demo: null,
     paper: 'https://www.ejmcm.com/archives/volume-8/issue-3/4046',
   },
 ];
+
+// Shown on the site, in this order. Add a title here to show it again.
+const featured = [
+  'ERP Integration & Exception Monitoring Dashboard',
+  'User Management & Authentication System',
+  'ERP Master Data Migration & Reconciliation Tool',
+  'Organ Donation System using Blockchain',
+];
+export const projects = featured.map((t) => allProjects.find((p) => p.title === t));
 
 export const education = [
   {

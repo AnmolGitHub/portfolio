@@ -9,15 +9,15 @@ import {
   MapPin,
   Terminal,
 } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, resumeUrl } from '../data/portfolioData';
 
 const floatingBadges = [
   { label: 'Spring Boot', className: '-top-4 -right-3 border-cyan-500/40 text-cyan-300' },
   { label: 'Boomi / QAD ERP', className: '-bottom-4 -left-3 border-indigo-500/40 text-indigo-300' },
-  { label: 'React + Python', className: 'top-1/2 -right-5 hidden sm:inline-flex border-sky-500/40 text-sky-300' },
+  { label: 'REST + SQL', className: 'top-1/2 -right-5 hidden sm:inline-flex border-sky-500/40 text-sky-300' },
 ];
 
-export default function Hero({ onOpenResumeModal }) {
+export default function Hero() {
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -95,15 +95,16 @@ export default function Hero({ onOpenResumeModal }) {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </motion.a>
 
-            <motion.button
-              onClick={onOpenResumeModal}
+            <motion.a
+              href={resumeUrl}
+              download
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
               className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur-md transition-colors hover:border-cyan-500/50 hover:text-cyan-300"
             >
               <Download className="h-4 w-4" />
               Download Resume
-            </motion.button>
+            </motion.a>
           </div>
 
           {/* Quick Icon Links */}
@@ -166,14 +167,11 @@ export default function Hero({ onOpenResumeModal }) {
                 {'    '}
                 <span className="text-emerald-400">&quot;Java / Spring Boot&quot;</span>,{'\n'}
                 {'    '}
-                <span className="text-emerald-400">&quot;React / SQL / Python&quot;</span>,{'\n'}
+                <span className="text-emerald-400">&quot;REST APIs / SQL&quot;</span>,{'\n'}
                 {'    '}
                 <span className="text-emerald-400">&quot;Boomi / QAD ERP / QIP&quot;</span>
                 {'\n'}
-                {'  }'};{'\n\n'}
-                {'  '}
-                <span className="text-indigo-400">boolean</span> openToWork ={' '}
-                <span className="text-cyan-400">true</span>;{'\n'}
+                {'  }'};{'\n'}
                 {'}'}
               </code>
             </pre>
