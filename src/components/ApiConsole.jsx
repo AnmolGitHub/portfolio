@@ -55,6 +55,7 @@ export default function ApiConsole({ children }) {
       const t = ctx.currentTime + n * 0.06;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
+      if (document.documentElement.dataset.theme === '8bit') osc.type = 'square';
       osc.frequency.value = [1047, 1175, 1319][step] * ratio;
       gain.gain.setValueAtTime(0, t);
       gain.gain.linearRampToValueAtTime(0.05, t + 0.01);

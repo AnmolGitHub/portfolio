@@ -61,3 +61,18 @@ h1, h2, h3 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
 @keyframes packet { to { left: calc(100% - 8px); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee, .wire::after { animation: none; } }
+
+/* Light: flip the dark palette, hue-rotate keeps the accent colours */
+html[data-theme='light'], html[data-theme='light'] img { filter: invert(1) hue-rotate(180deg); }
+
+/* 8-bit */
+html[data-theme='8bit'] { font-size: 18px; }
+[data-theme='8bit'] * { font-family: 'VT323', monospace !important; border-radius: 0 !important; letter-spacing: 0 !important; }
+[data-theme='8bit'] :is(h1, h2, h3), [data-theme='8bit'] :is(h1, h2, h3) * { font-family: 'Press Start 2P', monospace !important; line-height: 1.5 !important; }
+[data-theme='8bit'] h1 > span { font-size: clamp(1.2rem, 4vw, 2rem) !important; }
+[data-theme='8bit'] h2 { font-size: clamp(1rem, 4vw, 1.5rem) !important; }
+[data-theme='8bit'] h3 { font-size: .8rem !important; }
+[data-theme='8bit'] .min-h-screen { background: #1a1c2c !important; }
+[data-theme='8bit'] :is(button, a[download], [data-card]) { border-width: 3px !important; box-shadow: 4px 4px 0 #000 !important; }
+[data-theme='8bit'] canvas { image-rendering: pixelated; }
+[data-theme='8bit'] body::after { content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 2px, transparent 2px 4px); }

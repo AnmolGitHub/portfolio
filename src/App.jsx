@@ -1,3 +1,4 @@
+import ThemeSwitcher from './components/ThemeSwitcher';
 import Pipeline, { ScrollBar } from './components/Pipeline';
 import Backdrop from './components/Backdrop';
 import Drift from './components/Drift';
@@ -17,6 +18,7 @@ export default function App() {
       <div className="relative isolate min-h-screen bg-[#0B0F19] text-slate-200">
       <Backdrop />
       <ScrollBar />
+      <ThemeSwitcher />
         {/* Subtle global dot texture */}
         <div className="bg-tech-dots pointer-events-none fixed inset-0 -z-20 opacity-40" />
 

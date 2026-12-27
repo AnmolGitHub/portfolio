@@ -14,7 +14,7 @@ export default function Backdrop() {
     const mouse = { x: -999, y: -999 };
     let w, h, nodes, tokens, raf, mx = 0, my = 0, ripples = [];
     const resize = () => {
-      const d = Math.min(window.devicePixelRatio || 1, 2);
+      const d = document.documentElement.dataset.theme === '8bit' ? 0.25 : Math.min(window.devicePixelRatio || 1, 2);
       const sameWidth = w === window.innerWidth;
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = w * d; canvas.height = h * d;
