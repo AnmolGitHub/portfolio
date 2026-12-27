@@ -9,12 +9,13 @@ const CALLS = [
     'Migrate legacy QAD SE integrations to Adaptive ERP and refactor lookup logic into reusable modules.',
     'Trace production integration failures to root cause and optimize queries.',
   ] },
-  { path: '/what-i-can-build', href: '#projects', lines: [
+  { path: '/what-i-can-build', lines: [
     'Production-ready Spring Boot APIs with JWT auth, RBAC, and MySQL/PostgreSQL.',
     'Python automation, data pipelines, and AI-assisted workflow tools.',
     'Full-stack React apps and Scikit-learn ML models served via FastAPI.',
+    '…and many more: I learn new stacks quickly, as I did with Progress 4GL, QAD, and Boomi.',
   ] },
-  { path: '/what-i-have-done', lines: [
+  { path: '/what-i-have-done', links: ['#experience', '#experience', '#projects'], lines: [
     'AXP Technologies (2025–Present) — QAD ERP integrations, Boomi/QIP pipelines, and Progress 4GL backend logic and development.',
     'Alcatel-Lucent Enterprise (2021–2023) — REST API validation and Java/Vue.js maintenance on OmniVista 8770.',
     'Independent — 7 shipped full-stack/ML projects and 1 published blockchain research paper.',
@@ -55,14 +56,18 @@ export default function ApiConsole({ children }) {
           <span className="text-slate-500">anmol.api{call.path}</span>
         </div>
         <ul className="space-y-3 p-4 text-sm text-slate-200 sm:p-6 sm:text-base">
-          {call.lines.map((line) => {
+          {call.lines.map((line, i) => {
             const shown = Math.max(0, Math.min(line.length, typed - used));
             used += line.length;
             const text = <>{line.slice(0, shown)}<span className="opacity-0">{line.slice(shown)}</span></>;
             return (
               <li key={line} className="flex gap-3">
                 <span aria-hidden="true" className="text-cyan-400">›</span>
-                {call.href ? <a href={call.href} className="hover:text-cyan-300 hover:underline">{text}</a> : <span>{text}</span>}
+                {call.links ? (
+                  <a href={call.links[i]} className="hover:text-cyan-300 hover:underline">
+                    {text}<span aria-hidden="true" className={`text-cyan-400 ${shown === line.length ? '' : 'opacity-0'}`}> →</span>
+                  </a>
+                ) : <span>{text}</span>}
               </li>
             );
           })}
