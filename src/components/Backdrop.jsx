@@ -15,9 +15,11 @@ export default function Backdrop() {
     let w, h, nodes, tokens, raf, mx = 0, my = 0, ripples = [];
     const resize = () => {
       const d = Math.min(window.devicePixelRatio || 1, 2);
+      const sameWidth = w === window.innerWidth;
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = w * d; canvas.height = h * d;
       g.setTransform(d, 0, 0, d, 0, 0);
+      if (sameWidth) return; // phone address bar showing or hiding
       nodes = Array.from({ length: Math.min(100, Math.floor((w * h) / 13000)) }, () => ({
         x: Math.random() * w, y: Math.random() * h, vx: Math.random() * 0.6 - 0.3, vy: Math.random() * 0.6 - 0.3, z: 0.3 + Math.random() * 0.7,
       }));

@@ -45,3 +45,19 @@
 /* Mouse parallax: --mx and --my are set by Backdrop.jsx */
 .tilt { transform: perspective(900px) rotateY(calc(var(--mx, 0) * 12deg)) rotateX(calc(var(--my, 0) * -12deg)); translate: calc(var(--mx, 0) * 22px) calc(var(--my, 0) * 22px); transition: transform .15s, translate .15s; }
 .depth { translate: calc(var(--mx, 0) * -34px) calc(var(--my, 0) * -34px); transition: translate .2s; }
+
+h1, h2, h3 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+#skills h2::before { content: 'GET /skills → 200 OK'; }
+#experience h2::before { content: 'GET /experience → 200 OK'; }
+#projects h2::before { content: 'GET /projects → 200 OK'; }
+#education h2::before { content: 'GET /education → 200 OK'; }
+#contact h2::before { content: 'POST /hire-me → 201 Created'; }
+:is(#skills, #experience, #projects, #education, #contact) h2::before { display: block; margin-bottom: .5rem; font: 600 .75rem 'JetBrains Mono', monospace; letter-spacing: 0; color: #34d399; -webkit-text-fill-color: #34d399; }
+[data-card] { transition: transform .2s ease-out, box-shadow .2s; }
+[data-card]:hover { box-shadow: 0 24px 60px -24px rgba(34, 211, 238, .5); }
+.wire { position: relative; flex: 1; min-width: 10px; height: 2px; background: linear-gradient(90deg, #22d3ee66, #818cf866); }
+.wire::after { content: ''; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 8px; background: #22d3ee; box-shadow: 0 0 12px #22d3ee; animation: packet 1.6s linear infinite; }
+.marquee { animation: marquee 30s linear infinite; }
+@keyframes packet { to { left: calc(100% - 8px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee, .wire::after { animation: none; } }

@@ -14,6 +14,7 @@ export default function SpotlightCard({ children, className = '' }) {
   return (
     <div
       ref={cardRef}
+      data-card
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setOpacity(1)}
       onMouseLeave={() => setOpacity(0)}
