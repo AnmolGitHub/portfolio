@@ -1,5 +1,6 @@
 import { Fragment, useEffect } from 'react';
 import { motion, useScroll } from 'framer-motion';
+import ApiConsole from './ApiConsole';
 import { projects } from '../data/portfolioData';
 
 const STEPS = [['QAD ERP', 'source'], ['Boomi / QIP', 'transform'], ['REST API', 'deliver'], ['SQL', 'reconcile']];
@@ -33,21 +34,22 @@ export default function Pipeline() {
   const stats = [['4+', 'years in software'], [projects.length, 'projects'], ['1', 'published paper']];
   return (
     <div className="space-y-12 py-12">
-      <div className="mx-auto max-w-4xl px-4">
+      <ApiConsole>
         <p className="mb-5 text-center font-mono text-xs text-emerald-400">// data flows I work on</p>
         <div className="flex items-center">
           {STEPS.map(([name, verb], i) => (
             <Fragment key={name}>
               {i > 0 && <div className="wire" />}
               <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }} className="shrink-0 rounded-xl border border-cyan-500/40 bg-slate-900/80 px-2 py-2 text-center sm:px-5 sm:py-4">
-                <div className="text-[11px] font-bold text-white sm:text-base">{name}</div>
-                <div className="font-mono text-[9px] text-slate-400 sm:text-xs">{verb}</div>
+                transition={{ delay: i * 0.15 }} className="shrink-0 rounded-xl border border-cyan-500/40 bg-slate-900/80 px-1 py-2 text-center sm:px-5 sm:py-4">
+                <div className="text-[10px] font-bold text-white sm:text-base">{name}</div>
+                <div className="font-mono text-[8px] text-slate-400 sm:text-xs">{verb}</div>
               </motion.div>
             </Fragment>
           ))}
         </div>
-        <div className="mt-10 grid grid-cols-3 gap-3 text-center">
+        </ApiConsole>
+        <div className="mx-auto grid max-w-4xl grid-cols-3 gap-3 px-4 text-center">
           {stats.map(([n, label]) => (
             <div key={label}>
               <div className="text-4xl font-extrabold text-cyan-300 sm:text-6xl">{n}</div>
@@ -55,7 +57,6 @@ export default function Pipeline() {
             </div>
           ))}
         </div>
-      </div>
       <div aria-hidden="true" className="overflow-hidden py-4">
         <div className="-rotate-1 border-y border-slate-800 bg-slate-900/80 py-3">
           <div className="marquee flex w-max font-mono text-sm text-slate-300">
