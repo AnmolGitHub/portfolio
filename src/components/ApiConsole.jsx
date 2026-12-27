@@ -28,6 +28,42 @@ export default function ApiConsole({ children }) {
   const ref = useRef(null);
   const seen = useInView(ref, { once: true, amount: 0.3 });
   const reduced = useReducedMotion();
+  const audio = useRef(null);
+  const [muted, setMuted] = useState(false);
+
+  // Browsers only allow sound after the visitor has clicked, tapped or pressed a key
+  useEffect(() => {
+    const unlock = () => {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audio.current = audio.current || new Ctx();
+      audio.current.resume();
+    };
+    window.addEventListener('pointerup', unlock);
+    window.addEventListener('keydown', unlock);
+    return () => {
+      window.removeEventListener('pointerup', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, []);
+
+  // A short sparkly arpeggio, pitched differently for each button
+  const chime = (step) => {
+    const ctx = audio.current;
+    if (!ctx || muted) return;
+    [1, 1.25, 1.5, 2].forEach((ratio, n) => {
+      const t = ctx.currentTime + n * 0.06;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = [1047, 1175, 1319][step] * ratio;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.05, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.5);
+    });
+  };
   const call = CALLS[tab];
   const total = call.lines.reduce((sum, line) => sum + line.length, 0);
 
@@ -44,7 +80,8 @@ export default function ApiConsole({ children }) {
       <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
         {CALLS.map((c, i) => (
           <button key={c.path} type="button" aria-pressed={i === tab}
-            onClick={() => { if (i !== tab) { setTab(i); setTyped(0); } }}
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') chime(i); }}
+            onClick={() => { if (window.matchMedia('(hover: none)').matches) chime(i); if (i !== tab) { setTab(i); setTyped(0); } }}
             className={`rounded-lg border px-4 py-2.5 font-mono text-sm transition ${i === tab ? 'border-cyan-400 bg-cyan-500/15 text-cyan-200' : 'border-slate-700 bg-slate-900/70 text-slate-400 hover:border-cyan-500/50'}`}>
             <span className="mr-2 font-bold text-emerald-400">GET</span>{c.path}
           </button>
@@ -53,7 +90,10 @@ export default function ApiConsole({ children }) {
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-700 bg-[#0b1120]/90 shadow-2xl shadow-cyan-950/40">
         <div className="flex justify-between border-b border-slate-800 px-4 py-2 font-mono text-xs">
           <span className="text-emerald-400">200 OK</span>
-          <span className="text-slate-500">anmol.api{call.path}</span>
+          <span className="hidden text-slate-500 sm:inline">anmol.api{call.path}</span>
+          <button type="button" onClick={() => setMuted((m) => !m)} className="text-slate-400 hover:text-cyan-300">
+            ♪ sound {muted ? 'off' : 'on'}
+          </button>
         </div>
         <ul className="space-y-3 p-4 text-sm text-slate-200 sm:p-6 sm:text-base">
           {call.lines.map((line, i) => {
